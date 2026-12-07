@@ -86,11 +86,11 @@ def resize_image(input_file, output_file, width, height, mode = "fill"):
 
 if __name__ == "__main__":
 
-    INPUT_PATH = "/Users/teacher/Desktop/百度网盘下载/未命名文件夹/001"
+    INPUT_PATH = "/Volumes/西数4T外置/百度网盘默认下载/发票"
 
-    WIDTH = 1521 # 数值(px) / auto
-    HEIGHT = 1076 # 数值(px) / auto
-    MODE = "stretch" # stretch / crop / fill
+    WIDTH = 2480 # 数值(px) / auto
+    HEIGHT = 1754 # 数值(px) / auto
+    MODE = "fill" # stretch / crop / fill
     
     if os.path.isfile(INPUT_PATH):
         input_file = INPUT_PATH

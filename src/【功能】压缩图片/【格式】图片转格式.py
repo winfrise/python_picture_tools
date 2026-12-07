@@ -68,9 +68,9 @@ def convert_image(input_file, output_file = None, target_format = 'jpeg', qualit
     
 if __name__ == "__main__":
     # 设置你的输入和输出文件夹路径
-    INPUT_PATH = "/Users/teacher/Downloads/Canvas_20261104_13时01分43秒/001"       # 原图所在的文件夹
-    TARGET_FORMAT = 'png'
-    QUALITY = 100
+    INPUT_PATH = "/Volumes/西数4T外置/Chrome下载目录/成都誉美医院体检报告__提取的图片"       # 原图所在的文件夹
+    TARGET_FORMAT = 'jpg'
+    QUALITY = 90
     
     if os.path.isfile(INPUT_PATH):
         convert_image(

@@ -81,7 +81,7 @@ def adjust_levels(
 
 if __name__ == "__main__":
     # 你可以传入一个图片的路径，也可以传入一个文件夹的路径
-    input_path = "/Volumes/西数4T外置/Chrome下载目录/用所选项目新建的文件夹 2/001"
+    input_path = "/Volumes/西数4T外置/Chrome下载目录/用所选项目新建的文件夹/2026版9年级数学秋季综合讲义-参考答案_extracted_images"
     white_point = 230   # 默认值: 255
     black_point = 0     # 默认值: 0
     gamma = 1.0         # 默认值: 1.0
@@ -103,6 +103,9 @@ if __name__ == "__main__":
         def callback_func(input_file, output_file):
             dir_name = os.path.dirname(output_file)
             os.makedirs(dir_name, exist_ok=True)
+            base_name, ext = os.path.splitext(output_file) 
+            if (ext.lower() == ".jpx"):
+                output_file = f"{base_name}.jpg"
             adjust_levels(
                 input_path=input_file,
                 output_path=output_file,

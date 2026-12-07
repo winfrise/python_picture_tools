@@ -84,11 +84,11 @@ if __name__ == "__main__":
 
 
 
-    image_path = "/Volumes/西数4T外置/百度网盘默认下载/1111111111111111111/001_横版_竖版_分类/竖版图片_output_改尺寸"
+    image_path = "/Volumes/西数4T外置/百度网盘默认下载/理科去水印/001_调色阶"
     custom_overlay_image = "/Users/teacher/Desktop/mask.png"
 
-    # overlay_image_path = custom_overlay_image
-    overlay_image_path = custom_overlay_image_func
+    overlay_image_path = custom_overlay_image
+    # overlay_image_path = custom_overlay_image_func
 
     if os.path.isfile(image_path):
         bg_image_path = image_path

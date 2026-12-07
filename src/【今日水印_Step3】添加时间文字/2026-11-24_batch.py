@@ -1,4 +1,4 @@
-from create_widget import batch_process_folder
+from create_widget import batch_process_folder, render_component_to_image
 from datetime import datetime
 import os
 import copy
@@ -52,16 +52,37 @@ if __name__ == "__main__":
 
 
     # ✨ 修改这里：输入文件夹 和 输出文件夹
-    input_directory = "/Users/teacher/Desktop/未命名文件夹/001" 
-    output_directory = f"{input_directory}_加水印"
-    temp_work_dir = f"{input_directory}_temp"
-    
-    # 执行批量处理
-    batch_process_folder(
-        input_dir=input_directory,
-        output_dir=output_directory,
-        layout_data=my_layout_data,
-        texts=my_texts_func,
-        common_config=common_config,
-        temp_work_dir=temp_work_dir
-    )
+    input_directory = "/Users/teacher/Desktop/001/10.png" 
+
+    if os.path.isfile(input_directory):
+
+        background_path = input_directory
+        base_name, ext = os.path.splitext(background_path)
+        output_path = f"{base_name}_加水印{ext}"
+        temp_work_dir = f"{base_name}_temp"
+
+
+        my_texts = my_texts_func(background_path)
+        render_component_to_image(
+            background_path=background_path,
+            output_path=output_path,
+            layout_data=layout_data,
+            texts=my_texts,
+            common_config=common_config,
+            temp_work_dir=temp_work_dir
+        )
+    elif os.path.isdir(input_directory):
+        output_directory = f"{input_directory}_加水印"
+        temp_work_dir = f"{input_directory}_temp"
+        
+        # 执行批量处理
+        batch_process_folder(
+            input_dir=input_directory,
+            output_dir=output_directory,
+            layout_data=my_layout_data,
+            texts=my_texts_func,
+            common_config=common_config,
+            temp_work_dir=temp_work_dir
+        )
+    else:
+        print(f"地址无效")
